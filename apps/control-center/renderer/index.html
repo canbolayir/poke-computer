@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>poke computer</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="chrome">
+        <div class="brand-mark">
+          <img class="logo-light" src="../../../assets/logo-light.png" alt="">
+          <img class="logo-dark" src="../../../assets/logo-dark.png" alt="">
+          <span>poke computer</span>
+        </div>
+
+        <div class="chrome-actions">
+          <button class="icon-control" id="setupButton" type="button">fresh setup</button>
+          <button class="icon-control" id="refreshButton" type="button">refresh</button>
+          <button class="icon-control" id="settingsButton" type="button">settings</button>
+          <button class="window-control" id="minimizeButton" type="button" aria-label="minimize">-</button>
+          <button class="window-control is-close" id="closeButton" type="button" aria-label="close">x</button>
+        </div>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <div class="progress" id="progress"></div>
+        <p class="step-label" id="stepLabel">checking</p>
+        <h1 id="headline">checking this pc</h1>
+        <p class="message" id="message">reading current setup state.</p>
+
+        <div class="focus-line" id="focusLine" hidden></div>
+        <div class="tool-checks" id="toolChecks" hidden></div>
+        <div class="mode-picker" id="modePicker" hidden>
+          <button class="mode-option is-active" type="button" data-mode="full">full</button>
+          <button class="mode-option" type="button" data-mode="limited">limited</button>
+        </div>
+        <section class="settings-panel" id="settingsPanel" hidden>
+          <div class="settings-row">
+            <label for="themeSelect">theme</label>
+            <select id="themeSelect">
+              <option value="system">system</option>
+              <option value="light">light</option>
+              <option value="dark">dark</option>
+            </select>
+          </div>
+          <label class="settings-check">
+            <input type="checkbox" id="trayToggle">
+            <span>minimize to tray</span>
+          </label>
+        </section>
+
+        <div class="primary-actions" id="primaryActions"></div>
+      </section>
+
+      <details class="details-drawer">
+        <summary>details</summary>
+        <section class="tool-activity" aria-label="tool activity">
+          <div class="details-heading">
+            <span>tool activity</span>
+            <span id="toolActivityCount">0 calls</span>
+          </div>
+          <div class="tool-activity-list" id="toolActivity"></div>
+        </section>
+        <div class="details-heading">
+          <span>logs</span>
+        </div>
+        <pre id="logs"></pre>
+      </details>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

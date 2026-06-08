@@ -1,0 +1,16 @@
+node_modules/
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+.codex/
+.claude/
+.cursor/
+AGENTS.md
+agents.md
+.env
+.env.*
+*.log
+*.tgz
+conversation*
+conversations*
+transcript*
+session*
